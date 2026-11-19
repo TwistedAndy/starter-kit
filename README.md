@@ -33,7 +33,7 @@ All the files of the kit are in the `template` folder:
 | `styles/blocks/` | One stylesheet for each box. |
 | `styles/theme.scss` | The stylesheet that joins all the files above into `build/theme.css`. |
 | `scripts/` | The loader, `app.js`, and the modules. They are joined into `build/scripts.js`. |
-| `plugins/` | The libraries: jQuery, Embla Carousel and Bigger Picture. |
+| `plugins/` | The libraries: jQuery, Better Carousel and Bigger Picture. |
 | `images/` | The images, `pic_*`, and the icons, `ico_*`. |
 | `build/` | The built files. Do not edit them by hand. |
 

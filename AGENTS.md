@@ -110,7 +110,7 @@ A modifier or a state is a class beside the base class of an element. Its form d
 - Keep the base class: `class="button button_outline"`, not `class="button_outline"`.
 - When every element in a set needs the same modifier, put it on the wrapper: `class="items items_cards"`, not `item_card` on each `.item`.
 - `.carousel` is an exception. It is a common element with its own styles, and goes beside `.items`: `class="items items_3 carousel"`.
-- Keep the classes of WordPress, WooCommerce, a plugin or a library, such as `.sub-menu`, `.gform_wrapper` and `.embla_container`, and the classes that an existing script relies on. They may stay at the top level of a stylesheet, outside a box.
+- Keep the classes of WordPress, WooCommerce, a plugin or a library, such as `.sub-menu`, `.gform_wrapper` and `.better_container`, and the classes that an existing script relies on. They may stay at the top level of a stylesheet, outside a box.
 
 ### Element roles
 
@@ -217,7 +217,7 @@ The usual order inside `.fixed` is `.contents`, `.items`, then `.buttons`. Omit 
   - `.items_1` through `.items_6` set `--columns-count` on a wide screen. `.items_5` and `.items_6` show four columns below `desktop_large`.
   - For other columns, set `--columns-count` on the `.items` of the block. Set it again in a media query for fewer columns on a smaller screen.
 - Add an `.items_*` mode only when the same `.items` is shown in more than one way. A content label alone is not a mode.
-- Add `.carousel` to the same `.items` wrapper when the collection is a slider: `class="items items_3 carousel"`. Follow the existing carousel/Embla markup and script conventions.
+- Add `.carousel` to the same `.items` wrapper when the collection is a slider: `class="items items_3 carousel"`. Follow the markup and the script of the existing carousels.
 - Use a block-local `.card` only for a deliberate non-standard card or menu-tile structure. Do not create a second global card/grid system.
 
 ### Section themes and boundaries
@@ -379,7 +379,7 @@ Twee.addModule('faq', '.faq_box', function($, wrapper) {
 - `key` is a unique name of the module. Name it after the behavior, not the page, such as `faq` or `carousel`.
 - `selector` is the element that the module is bound to: a `_box` root, a few roots that share the same markup, or an element such as `.content > table`. A global behavior is bound to `html`, and runs once for the page.
 - `callback` receives jQuery as `$` and the element, wrapped in jQuery. `this` is the element itself.
-- `deps` lists what the module needs first: the keys of other modules, such as `['sticky']`, or the names of global variables that a library defines, such as `EmblaCarousel`. The module waits until each one exists.
+- `deps` lists what the module needs first: the keys of other modules, such as `['sticky']`, or the names of global variables that a library defines, such as `BetterCarousel`. The module waits until each one exists.
 - `multiple` lets the module run again on an element that it has already run on. It is `false` by default.
 
 After a module runs on an element, the loader triggers `twee_init_<key>` on that element.
@@ -412,14 +412,14 @@ Write a module by these rules:
   ```php
   return [
       'script' => [
-          'embla-carousel.umd.js',
+          'better-carousel.min.js',
           'carousel.js',
       ],
       'deps' => ['app']
   ];
   ```
 
-  The template that shows the markup loads the plugin: `tw_asset_enqueue('embla')`. The plugin is loaded only on the pages that use it.
+  The template that shows the markup loads the plugin: `tw_asset_enqueue('better')`. The plugin is loaded only on the pages that use it.
 - Keep the files of a library as they are. Write the module that uses the library in a file of its own beside them.
 - In the theme, `functions.php` registers the scripts with `tw_asset_register()`. Its `localize` function returns the values of `tw_template`. A new value that a script needs from PHP is added there.
 
