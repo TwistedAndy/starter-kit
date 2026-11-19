@@ -90,7 +90,7 @@ A modifier or a state is a class beside the base class of an element. Its form d
 | Element state | An inner element | One word that names the state, with no prefix. | `.active`, `.hidden`, `.loading`, `.opened`, `.collapsed`, `.expanded` |
 
 ```html
-<section class="posts_box is_dark has_no_top">
+<section class="posts_box is_dark has_top">
 	<div class="items items_3">
 		<div class="item active">...</div>
 		<div class="item">...</div>
@@ -106,7 +106,7 @@ A modifier or a state is a class beside the base class of an element. Its form d
 - Keep as few modifiers as possible. Add a modifier or a state only when it is needed, and when it makes the code simpler.
 - When most elements would share a modifier, make its style the default instead. Move the styles from the modifier to the base class, and add a modifier only to the elements that differ. For example, most buttons are filled, so `.button` is filled, and only the others take `.button_outline`.
 - A modifier needs at least two variants to choose between. When a block has only one kind of card, `class="items"` is enough: the cards are the default look of its items.
-- A modifier is one word after `is_`, `has_` or the base class. Do not join several words, such as `.items_featured_large`. Use two modifiers instead. Use a two-word modifier only when no short word describes it, as for `.has_no_top` and `.has_top_half`.
+- A modifier is one word after `is_`, `has_` or the base class. Do not join several words, such as `.items_featured_large`. Use two modifiers instead. Use a two-word modifier only when no short word describes it.
 - Keep the base class: `class="button button_outline"`, not `class="button_outline"`.
 - When every element in a set needs the same modifier, put it on the wrapper: `class="items items_cards"`, not `item_card` on each `.item`.
 - `.carousel` is an exception. It is a common element with its own styles, and goes beside `.items`: `class="items items_3 carousel"`.
@@ -172,7 +172,7 @@ Project-owned variables use lowercase kebab-case and a strict type-first grammar
 Use this composition when it matches the design:
 
 ```html
-<section class="cards_box is_dark has_top_half">
+<section class="cards_box is_dark">
 	<div class="fixed">
 		<div class="contents">
 			<h2>Section title</h2>
@@ -224,11 +224,10 @@ The usual order inside `.fixed` is `.contents`, `.items`, then `.buttons`. Omit 
 
 - A section has one `_box` class, and may also have the global section modifiers below. They are defined in `styles/base/layout.scss`.
 - Use a global `.is_<scheme>` class for color schemes, such as `.is_dark` or `.is_light`. A scheme overrides contextual `--color-*` variables on the section and lets descendants inherit them; it must not redefine global `--theme-*` constants. If a required scheme does not exist, define it once in `styles/base/layout.scss`.
-- Use `.has_no_top` and `.has_no_bottom` to remove edge spacing.
 - Use `.has_top` and `.has_bottom` for the full spacing, where a section would have none.
-- Use `.has_top_half` and `.has_bottom_half` for half spacing; do not emit `.has_half_top` or `.has_half_bottom` unless those aliases first exist in `styles/base/layout.scss`.
+- For a different spacing, set `--gap-scale-top` or `--gap-scale-bottom` in the `style` attribute of the section, and add `.has_top` or `.has_bottom`: `<section class="posts_box has_top" style="--gap-scale-top: 0.5">`. The value multiplies `--gap-section`: 0 removes the spacing, 0.5 gives half of it. The value in the `style` attribute overrides the default rules, such as the full top spacing after a dark section.
 - Use `.has_border` for the border between sections. Do not reimplement the same boundary in individual blocks.
-- In the theme, `tw_block_attributes()` writes these classes from the settings of a block: the background, the top and bottom spacing, and the border.
+- In the theme, `tw_block_attributes()` writes these classes from the settings of a block: the background, the top and bottom spacing, and the border. It also writes the `--gap-scale-top` and `--gap-scale-bottom` values of the spacing settings in the `style` attribute.
 
 ### Spacing and variable ownership
 
@@ -236,7 +235,7 @@ Use the existing spacing and sizing system. Before writing a literal for `gap`, 
 
 | Relationship | Owner | Use |
 | --- | --- | --- |
-| Section top/bottom padding | Section/block root | `--gap-section`, `--gap-scale-top` and `--gap-scale-bottom` (multipliers of `--gap-section`), `--gap-section-top` and `--gap-section-bottom` (the computed lengths, read-only), the `has_*` spacing modifiers. |
+| Section top/bottom padding | Section/block root | `--gap-section`, `--gap-scale-top` and `--gap-scale-bottom` (multipliers of `--gap-section`), `--gap-section-top` and `--gap-section-bottom` (the computed lengths, read-only), `--offset-section-top` and `--offset-section-bottom` (lengths added to the top and bottom padding), the `has_*` spacing modifiers. |
 | Section side padding | Section/block root | `--gap-section-side`; `.fixed` should not duplicate it. |
 | Content width | `.fixed` | `--width-fixed` or a justified scoped `max-width`. |
 | Major section parts | `.contents`, `.items`, `.buttons` relationship | `--gap-contents`. |
