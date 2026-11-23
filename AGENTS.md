@@ -210,7 +210,7 @@ The usual order inside `.fixed` is `.contents`, `.items`, then `.buttons`. Omit 
   - `.contents_split` puts the title on one side and the buttons on the other.
   - `.contents_heading` balances the title and the intro, for the heading of a page.
 - `.content` contains body copy or WYSIWYG output: paragraphs, headings, lists, tables, images, links, blockquotes, and embeds. Reuse its existing typography and spacing.
-  - `.content_compact` shows the start of a long text with a toggle. The script adds `.collapsed` or `.expanded` to it.
+  - `.content_compact` shows the start of a long text with a toggle. The script adds `.content_collapsed` or `.content_expanded` to it.
 - `.items` is the wrapper for repeatable content; its repeated children are normally direct `.item` elements.
 - Put `.items_xxx` modifiers on `.items`, never on the block or each item. Use only variants implemented by the repository.
 - `.items` sets `--width-item: calc(100% / var(--columns-count))`.
