@@ -351,7 +351,7 @@ Place one block in one file and keep all block-specific code beneath its root:
 ### Responsive rules
 
 - Prefer the existing named mixins: `desktop_large`, `desktop_small`, `tablet_large`, `tablet_small`, `phone_large`, and `phone_small`.
-- Use `media_min($breakpoint)` only for intentional min-width behavior, with an existing breakpoint variable.
+- Use `media_min($breakpoint)` only for intentional min-width behavior, with an existing breakpoint variable. It starts 1px above the breakpoint, so it does not overlap `media_max()` and the device mixins at the breakpoint.
 - Write a hover style inside `@include hover`. Write what a screen without hover needs, such as a touch screen, inside `@include hoverless`.
 - Do not introduce raw pixel breakpoints when a project mixin or variable represents the boundary. The breakpoints of the WordPress admin bar, 782 and 600, are the exception.
 - Override the smallest relevant variables/rules inside the owning block.
