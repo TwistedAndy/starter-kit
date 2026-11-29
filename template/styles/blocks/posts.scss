@@ -1,5 +1,5 @@
 .posts_box {
-	--width-item: 33.333%;
+	--columns-count: 3;
 
 	.item {
 		align-items: flex-start;
@@ -62,11 +62,11 @@
 	}
 
 	@include desktop_small {
-		--width-item: 50%;
+		--columns-count: 2;
 	}
 
 	@include phone_small {
-		--width-item: 100%;
+		--columns-count: 1;
 	}
 
 }
