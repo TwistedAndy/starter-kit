@@ -1,46 +1,41 @@
 # CSS_BOX Starter Kit
 
-A starter kit for the HTML, CSS and JavaScript of a site, written with the CSS_BOX approach. You lay out the pages of a
-site here, as static HTML. Then the styles and the scripts move into a WordPress theme built on
-[Twee](https://github.com/TwistedAndy/wp-theme), which keeps the same folders and the same rules.
+A starter kit for static HTML, CSS, and JavaScript built with the CSS_BOX approach. Build your site pages here as static HTML, then copy the styles and scripts into a [Twee](https://github.com/TwistedAndy/wp-theme) WordPress theme. Both packages share the same rules and folder layout.
 
-The approach is described in this article:
+Read the full overview:
 [CSS_BOX: A better way to organize CSS on large projects](https://toniievych.medium.com/css-box-a-better-way-to-organize-css-on-large-projects-88b72841a4f6).
 
 ## The approach in short
 
-- Every section of a page is a box: an element with one class that ends in `_box`, such as `.media_box`.
-- Each box has one stylesheet, `styles/blocks/media.scss`, and all its styles are under `.media_box`.
-- The elements inside a box have short classes, such as `.title`, `.items`, `.item` and `.button`.
-- A box takes `is_*` and `has_*` modifiers, such as `.is_dark` or `.has_top`. An inner element takes
-  `<element>_<modifier>`, such as `.button_outline`, and plain states, such as `.active`.
-- Colors, sizes and spacing are CSS custom properties, declared in `styles/includes/properties.scss`.
-- Behavior is written in small modules, one for each box, with `Twee.addModule()`.
+- Every independent page section or component is a **block**. Its root element has one class that ends in `_box` (such as `.media_box`).
+- Each block has one stylesheet in `template/styles/blocks/<name>.scss`. Keep all its styles inside `.<name>_box`.
+- Inner elements use short, one-word classes such as `.title`, `.items`, `.item`, and `.button`.
+- Blocks use `is_*` and `has_*` modifiers (`.is_dark`, `.has_top`). Inner elements use `<element>_<modifier>` modifiers (`.button_outline`) and single-word states (`.active`).
+- Colors, sizes, and spacing use CSS custom properties in `template/styles/includes/properties.scss`.
+- JavaScript behavior lives in small modules registered with `Twee.addModule()`, one behavior per file.
 
-[AGENTS.md](AGENTS.md) has the full set of rules, with examples. Read it before you add a section, a class or a
-property. It is written for people and for AI agents.
+Read [AGENTS.md](AGENTS.md) before you add a block, class, or custom property. It lists the complete rules and examples for both developers and AI agents.
 
 ## Folders
 
-All the files of the kit are in the `template` folder:
+All starter kit files live in the `template` folder:
 
-| Path | Holds |
+| Path | Contents |
 | --- | --- |
-| `index.html` | A sample page with the header, a heading, a media section and the footer. |
-| `styles/includes/` | The breakpoints, functions and mixins, and the custom properties. |
-| `styles/base/` | The fonts, the reset, the form fields, the page layout, the section modifiers and the global classes. |
-| `styles/elements/` | The Sass placeholders that boxes extend, such as `%image` or `%button_outline`. |
-| `styles/blocks/` | One stylesheet for each box. |
-| `styles/theme.scss` | The stylesheet that joins all the files above into `build/theme.css`. |
-| `scripts/` | The loader, `app.js`, and the modules. They are joined into `build/scripts.js`. |
-| `plugins/` | The libraries: jQuery, Better Carousel and Bigger Picture. |
-| `images/` | The images, `pic_*`, and the icons, `ico_*`. |
-| `build/` | The built files. Do not edit them by hand. |
+| `index.html` | Sample page with a header, heading, media block, and footer. |
+| `styles/includes/` | Breakpoints, Sass functions, mixins, and CSS custom properties. |
+| `styles/base/` | Fonts, reset, form fields, page layout, section schemes, and global classes. |
+| `styles/elements/` | Shared Sass placeholders such as `%image` or `%play`. |
+| `styles/blocks/` | One stylesheet per block. |
+| `styles/theme.scss` | Entry stylesheet that compiles into `build/theme.css`. |
+| `scripts/` | Loader (`app.js`) and behavior modules, bundled into `build/scripts.js`. |
+| `plugins/` | Third-party libraries: jQuery, Better Carousel, and Bigger Picture. |
+| `images/` | Images (`pic_*`) and SVG icons (`ico_*`). |
+| `build/` | Generated files. Do not edit them manually. |
 
 ## Installation
 
-Install [Node.js](https://nodejs.org/) 16 or newer. Then clone the repository and install the packages in the
-`template` folder:
+Install [Node.js](https://nodejs.org/) 16 or newer. Clone the repository, then install packages inside `template`:
 
 ```bash
 cd template
@@ -49,30 +44,29 @@ npm install
 
 ## Commands
 
-Run these in the `template` folder:
+Run these commands inside `template`:
 
-| Command | Does |
+| Command | Action |
 | --- | --- |
-| `npm run watch` | Builds the styles and the scripts again on each change. |
-| `npm run styles` | Builds `build/theme.css`. |
-| `npm run scripts` | Builds `build/scripts.js`. |
-| `npm run imagemin` | Compresses the images in `images`. It needs `imagemin-cli`, installed globally. |
-| `npm run svgo` | Minifies the SVG icons in `images`. It needs `svgo`, installed globally. |
+| `npm run watch` | Rebuild styles and scripts automatically on file changes. |
+| `npm run styles` | Build `build/theme.css`. |
+| `npm run scripts` | Build `build/scripts.js`. |
+| `npm run imagemin` | Compress images in `images/`. Needs `imagemin-cli` installed globally. |
+| `npm run svgo` | Minify SVG icons in `images/`. Needs `svgo` installed globally. |
 
-The paths of the folders are set in `gulpfile.js`.
+`gulpfile.js` defines the folder paths.
 
-## Adding a section
+## Adding a block
 
-1. Look for an existing box that is close to the design, and reuse it with a modifier where you can.
-2. Write its markup in `index.html`, or in a new page, with one `_box` class on the section.
-3. Add its styles in `styles/blocks/<name>.scss`, under `.<name>_box`.
-4. Add a module in `scripts/<name>.js` only if the section has behavior.
-5. Run `npm run styles`, and check the page on a desktop, a tablet and a phone.
+1. Check if an existing block fits the design. Reuse it with a modifier or custom property when possible.
+2. Add the HTML in `index.html` (or a new page) with one `.<name>_box` class on the root element.
+3. Add styles in `styles/blocks/<name>.scss`, scoped inside `.<name>_box`.
+4. Add a module in `scripts/<name>.js` only if the block needs JavaScript behavior.
+5. Run `npm run styles` (and `npm run scripts` if you changed JavaScript), then check desktop, tablet, and phone views.
 
 ## Moving to WordPress
 
-The Twee theme has the same `styles` and `scripts` folders in `assets`. Copy the files of a section there. The theme
-builds a stylesheet for each box, and loads it only on the pages that show that box.
+The [Twee](https://github.com/TwistedAndy/wp-theme) WordPress theme keeps the same `styles` and `scripts` folders inside `assets/`. Copy a block's files there. The theme builds one stylesheet per block and loads it only on pages that use that block.
 
 ## About
 
@@ -84,4 +78,4 @@ Feel free to contact me if you have any questions.
 
 ## License
 
-The starter kit is released under the [MIT License](LICENSE).
+This starter kit uses the [MIT License](LICENSE).
